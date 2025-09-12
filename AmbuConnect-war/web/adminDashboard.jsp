@@ -16,7 +16,7 @@
 
         <h2>Welcome Admin!</h2>
         <ul>
-            <li><a href="manage_patients.jsp">Manage Patients</a></li>
+            <li><a href="ListPatientServlet.do">Manage Patients</a></li>
             <li><a href="manage_paramedics.jsp">Manage Paramedics</a></li>
             <li><a href="manage_drivers.jsp">Manage Drivers</a></li>
             <li><a href="manage_ambulances.jsp">Manage Ambulances</a></li>

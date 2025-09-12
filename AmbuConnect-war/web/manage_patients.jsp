@@ -4,40 +4,67 @@
     Author     : DYICT
 --%>
 
+<%@page import="java.util.List"%>
+<%@page import="dyict.ac.za.entities.Patient"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html>
     <head>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Manage Patients</title>
+        <link rel="stylesheet" type="text/css" href="css/manage_patient_style.css">
+
     </head>
     <body>
         <h1>Manage Patients</h1>
 
-        <table border="1">
+        <div class="container">
+            <p>Click <a href="add_patient.jsp">here</a> to add a patient</p>
+        </div>
+
+        <%
+            List<Patient> pList = (List<Patient>) request.getAttribute("patients");
+            if (pList != null && !pList.isEmpty()) {
+        %>
+        <table>
             <tr>
                 <th>ID</th>
                 <th>Name</th>
                 <th>Action</th>
             </tr>
-
+            <%
+                for (Patient p : pList) {
+            %>
             <tr>
-                <td>123</td>
-                <td>Mandy Matsane</td>
+                <td><%=p.getPatient_id()%></td>
+                <td><%=p.getName()%></td>
                 <td>
-                    <a href="edit_patients.jsp">Edit</a> | 
-                    <a href="">Delete</a>
-                </td>
-            </tr>
+                    <form class="action-form" action="EditPatientServlet.do" method="GET">
+                        <input type="hidden" name="id" value="<%=p.getPatient_id()%>">
+                        <button type="submit" class="btn btn-edit">Edit</button>
+                    </form>
 
-             <tr>
-                <td>675</td>
-                <td>Yvonne Zembe</td>
-                <td>
-                    <a href="">Edit</a> | 
-                    <a href="">Delete</a>
+                    <form class="action-form" action="DeletePatientServlet.do" method="GET">
+                        <input type="hidden" name="id" value="<%=p.getPatient_id()%>">
+                        <button type="submit" class="btn btn-delete">Delete</button>
+                    </form>
+
                 </td>
             </tr>
+            <%
+                }
+            %>
         </table>
+        <%
+        } else {
+        %>
+
+        <p>No patients found</p>
+
+        <%
+            }
+        %>
+
     </body>
 </html>
