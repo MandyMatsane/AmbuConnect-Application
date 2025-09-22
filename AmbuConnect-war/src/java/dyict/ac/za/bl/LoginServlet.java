@@ -52,13 +52,14 @@ public class LoginServlet extends HttpServlet {
                     response.sendRedirect("adminDashboard.jsp");
                     break;
                 case "patient":
-                    response.sendRedirect("patientDashboard.jsp");
+                    response.sendRedirect("ListDriverServlet.do");
                     break;
                 case "driver":
-                    response.sendRedirect("driverDashboard.jsp");
+                    response.sendRedirect("ListParamedicServlet.do");
                     break;
                 case "paramedic":
-                    response.sendRedirect("paramedicDashboard.jsp");
+                    //response.sendRedirect("paramedicDashboard.jsp");
+                    response.sendRedirect("ListUsersServlet.do");
                     break;
                 default:
                     request.setAttribute("error", "Unknown role");

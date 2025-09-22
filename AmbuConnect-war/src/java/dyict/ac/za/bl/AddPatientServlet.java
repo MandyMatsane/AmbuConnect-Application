@@ -12,7 +12,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-//@WebServlet("/AddPatientServlet.do") 
 public class AddPatientServlet extends HttpServlet {
     
     @EJB PatientFacadeLocal pf;
@@ -28,7 +27,7 @@ public class AddPatientServlet extends HttpServlet {
         String name = request.getParameter("name");
         String contact = request.getParameter("contact");
         String address = request.getParameter("address");
-         
+          
         //sett the attributes
         patient.setName(name);
         patient.setContact(contact);

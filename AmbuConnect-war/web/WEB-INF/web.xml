@@ -36,6 +36,22 @@
         <servlet-name>RequestAmbulanceServlet</servlet-name>
         <servlet-class>dyict.ac.za.bl.RequestAmbulanceServlet</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>AddDriverServlet</servlet-name>
+        <servlet-class>dyict.ac.za.bl.AddDriverServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ListDriverServlet</servlet-name>
+        <servlet-class>dyict.ac.za.bl.ListDriverServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ListParamedicServlet</servlet-name>
+        <servlet-class>dyict.ac.za.bl.ListParamedicServlet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ListUsersServlet</servlet-name>
+        <servlet-class>dyict.ac.za.bl.ListUsersServlet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>PatientServlet</servlet-name>
         <url-pattern>/PatientServlet.do</url-pattern>
@@ -71,6 +87,22 @@
     <servlet-mapping>
         <servlet-name>RequestAmbulanceServlet</servlet-name>
         <url-pattern>/RequestAmbulanceServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AddDriverServlet</servlet-name>
+        <url-pattern>/AddDriverServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ListDriverServlet</servlet-name>
+        <url-pattern>/ListDriverServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ListParamedicServlet</servlet-name>
+        <url-pattern>/ListParamedicServlet.do</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ListUsersServlet</servlet-name>
+        <url-pattern>/ListUsersServlet.do</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

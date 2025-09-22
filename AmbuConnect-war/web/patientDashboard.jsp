@@ -22,6 +22,7 @@
 
         <div class="container">
             <form action="RequestAmbulanceServlet.do" method="POST">
+               
                 <label for="driver">Select Driver:</label>
                 <select name="driver_id" id="driver" required="">
                     <%
@@ -61,3 +62,4 @@
 
     </body>
 </html>
+

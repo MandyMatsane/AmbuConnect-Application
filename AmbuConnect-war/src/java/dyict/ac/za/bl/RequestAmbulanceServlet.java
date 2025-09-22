@@ -12,6 +12,7 @@ import dyict.ac.za.session.PatientFacadeLocal;
 import dyict.ac.za.session.UserFacadeLocal;
 import java.io.IOException;
 import javax.ejb.EJB;
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -30,43 +31,68 @@ public class RequestAmbulanceServlet extends HttpServlet {
 
     @EJB
     UserFacadeLocal ul;
-    
+
     @EJB
     PatientFacadeLocal pfl;
 
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+        throws ServletException, IOException {
 
-        int user_id = Integer.parseInt(request.getParameter("user_id"));
-        int patient_id = Integer.parseInt(request.getParameter("patient_id"));
-        int driver_id = Integer.parseInt(request.getParameter("driver_id"));
-        int paramedic_id = Integer.parseInt(request.getParameter("paramedic_id"));
+    User user = (User) request.getSession().getAttribute("user");
+    if (user == null) {
+        request.setAttribute("error", "You must log in first.");
+        request.getRequestDispatcher("login.jsp").forward(request, response);
+        return;
+    }
 
-        User user = ul.find(user_id);
-        Patient patient = pfl.find(patient_id);
+    // Assuming User has Patient relationship or fetch patient by user ID
+    Patient patient = pfl.find(user.getId());
+    if (patient == null) {
+        request.setAttribute("error", "Patient record not found.");
+        request.getRequestDispatcher("error.jsp").forward(request, response);
+        return;
+    }
+
+    String driverIdStr = request.getParameter("driver_id");
+    String paramedicIdStr = request.getParameter("paramedic_id");
+
+    try {
+        int driver_id = Integer.parseInt(driverIdStr);
+        int paramedic_id = Integer.parseInt(paramedicIdStr);
+
         Driver driver = dl.find(driver_id);
         Paramedic paramedic = pl.find(paramedic_id);
 
-        //build ambulance request
+        if (driver == null || paramedic == null) {
+            request.setAttribute("error", "Driver or Paramedic not found.");
+            request.getRequestDispatcher("error.jsp").forward(request, response);
+            return;
+        }
+
+        // Mark driver and paramedic unavailable
+        driver.setAvailable(false);
+        dl.edit(driver);
+        paramedic.setAvailable(false);
+        pl.edit(paramedic);
+
         Ambulance ambulance = new Ambulance();
-        
         ambulance.setPatient(patient);
         ambulance.setDriver(driver);
         ambulance.setParamedic(paramedic);
         ambulance.setCurrentLat(0.0);
         ambulance.setCurrentLng(0.0);
+        ambulance.setStatus("Requested");
 
-        String status = "OnTrip";
-        ambulance.setStatus(status);
-
-        //persist to the database
         al.create(ambulance);
-        
-        //redirect to the sucess page
-        response.sendRedirect("request_success.jsp");
 
+        request.getRequestDispatcher("request_success.jsp").forward(request, response);
+
+    } catch (NumberFormatException e) {
+        request.setAttribute("error", "Invalid driver or paramedic ID.");
+        request.getRequestDispatcher("error.jsp").forward(request, response);
     }
+}
+
 
 }
